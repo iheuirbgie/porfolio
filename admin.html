@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Administrateur</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* On cache le panneau de contrôle au démarrage */
+        #panneau-controle {
+            display: none;
+        }
+        .login-box {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            background: white;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .admin-table th, .admin-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .admin-table th {
+            background-color: #3498db;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: right; padding: 10px;">
+        <label for="selectLangue">🌐 </label>
+        <select id="selectLangue" onchange="changerLangue(this.value)">
+            <option value="fr">Français</option>
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+
+    <div id="zone-connexion" class="login-box">
+        <h2 id="txt-titreConnexion">Connexion Administrateur</h2>
+        <form id="formLogin">
+            <div style="margin-bottom: 15px;">
+                <label id="lbl-adminUser">Identifiant :</label>
+                <input type="text" id="adminUser" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label id="lbl-adminPassword">Mot de passe :</label>
+                <input type="password" id="adminPassword" required style="width: 100%; padding: 8px; margin-top: 5px;">
+            </div>
+            <button type="submit" id="btn-connexion" style="width: 100%; background: #3498db; color: white; border: none; padding: 10px; cursor: pointer; border-radius: 5px;">
+                Se connecter
+            </button>
+        </form>
+    </div>
+
+    <div id="panneau-controle" style="padding: 20px;">
+        <h1 id="txt-titreAdmin">Panneau de Contrôle Secret 🔐</h1>
+        <p id="txt-bienvenueAdmin">Bienvenue, Admin.</p>
+        <hr>
+
+        <h3 id="txt-verifTicket">Vérification d'un ticket</h3>
+        <input type="text" id="searchCode" placeholder="Entrez le code secret (ex: NA2)" style="padding: 8px; width: 250px;">
+        <button id="btn-verifier" onclick="verifierCode()" style="background: #2ecc71; color: white; border: none; padding: 8px 15px; cursor: pointer;">Vérifier</button>
+        <div id="resultatVerification" style="margin-top: 10px; font-weight: bold;"></div>
+
+        <hr style="margin-top: 30px;">
+
+        <h3 id="txt-listeResa">Liste des réservations en cours</h3>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th id="th-passage">Passage</th>
+                    <th id="th-nom">Nom</th>
+                    <th id="th-table">ID</th>
+                    <th id="th-code">Code Secret</th>
+                    <th id="th-doc">Document</th>  
+                    <th id="th-heure">Date/Heure</th>
+                    <th id="th-action">Action</th>
+                </tr>   
+            </thead>
+            <tbody id="listeReservations"></tbody>
+        </table>
+    </div>
+
+    <script src="langues.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
